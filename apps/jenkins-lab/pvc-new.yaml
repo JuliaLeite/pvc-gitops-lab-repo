@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: jenkins-home-new
+  namespace: jenkins-lab
+  labels:
+    app.kubernetes.io/name: jenkins-lab
+    pvc-role: target
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: standard

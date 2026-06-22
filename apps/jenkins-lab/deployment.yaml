@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkins-sim
+  namespace: jenkins-lab
+  labels:
+    app: jenkins-sim
+    app.kubernetes.io/name: jenkins-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jenkins-sim
+  template:
+    metadata:
+      labels:
+        app: jenkins-sim
+        app.kubernetes.io/name: jenkins-lab
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: jenkins-sim
+          image: alpine:3.20
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -c
+            - sleep 365d
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            runAsNonRoot: true
+            runAsUser: 1000
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: jenkins-home
+              mountPath: /var/jenkins_home
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+      volumes:
+        - name: jenkins-home
+          persistentVolumeClaim:
+            claimName: jenkins-home-old

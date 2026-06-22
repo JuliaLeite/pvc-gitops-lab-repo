@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seed-jenkins-data
+  namespace: jenkins-lab
+spec:
+  template:
+    metadata:
+      labels:
+        app: seed-jenkins-data
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: seeder
+          image: alpine:3.20
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -eux
+              mkdir -p /var/jenkins_home/jobs/job-a/builds
+              mkdir -p /var/jenkins_home/jobs/job-b/builds
+              mkdir -p /var/jenkins_home/plugins
+              mkdir -p /var/jenkins_home/users/admin
+              echo '<project><description>job-a</description></project>' > /var/jenkins_home/jobs/job-a/config.xml
+              echo '<project><description>job-b</description></project>' > /var/jenkins_home/jobs/job-b/config.xml
+              echo 'plugin: git' > /var/jenkins_home/plugins/git.hpi
+              echo 'plugin: workflow' > /var/jenkins_home/plugins/workflow.hpi
+              echo 'admin=true' > /var/jenkins_home/users/admin/config.txt
+              echo 'Jenkins global config' > /var/jenkins_home/config.xml
+              dd if=/dev/urandom of=/var/jenkins_home/jobs/job-a/builds/build.bin bs=1M count=120
+              dd if=/dev/urandom of=/var/jenkins_home/jobs/job-b/builds/build.bin bs=1M count=80
+              find /var/jenkins_home -maxdepth 4 -type f | sort
+          volumeMounts:
+            - name: jenkins-home
+              mountPath: /var/jenkins_home
+      volumes:
+        - name: jenkins-home
+          persistentVolumeClaim:
+            claimName: jenkins-home-old
+  backoffLimit: 1
