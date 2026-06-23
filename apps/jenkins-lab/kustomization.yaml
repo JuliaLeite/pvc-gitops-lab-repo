@@ -4,5 +4,6 @@ namespace: jenkins-lab
 resources:
   - namespace.yaml
   - pvc-old.yaml
+  - pvc-new.yaml
   - deployment.yaml
   - service.yaml
