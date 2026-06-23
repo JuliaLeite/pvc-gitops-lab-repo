@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/seu-usuario/pvc-gitops-lab-repo.git
+    repoURL: https://github.com/JuliaLeite/pvc-gitops-lab-repo.git
     targetRevision: main
     path: apps/jenkins-lab
   destination:

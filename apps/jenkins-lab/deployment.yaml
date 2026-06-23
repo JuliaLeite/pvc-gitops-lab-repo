@@ -48,4 +48,4 @@ spec:
       volumes:
         - name: jenkins-home
           persistentVolumeClaim:
-            claimName: jenkins-home-old
+            claimName: jenkins-home-new
